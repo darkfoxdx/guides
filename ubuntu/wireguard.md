@@ -5,6 +5,7 @@ A. [Wireguard server on Ubuntu Desktop 20.04](#a-wireguard-server-on-ubuntu-desk
 B. [Wireguard Android App](#b-wireguard-android-app) \
 C. [Wireguard Mac App](#c-wireguard-mac-app) \
 D. [Setup the server to allow the client peer](#d-setup-the-server-to-allow-the-client-peer) \
+E. Add PresharedKey \
 [Other useful commands](#other-useful-commands) \
 [Sources](#sources)
 
@@ -247,6 +248,25 @@ Explanation
 Then you may turn on the Wireguard server with
 ```
 sudo wg-quick up wg0 
+```
+## E. Adding Preshared Key (PSK)
+Generate PSK
+```
+wg genpsk > psk.key
+chmod 600 psk.key
+cat psk.key
+```
+Add it to the server and client
+```
+[Interface]
+Address = 10.0.0.1/24
+ListenPort = 51820
+PrivateKey = <server_private_key>
+
+[Peer]
+PublicKey = <client_public_key>
+PresharedKey = <contents of psk.key>
+AllowedIPs = 10.0.0.2/32
 ```
 ### Tip 1: Make sure your Private DNS settings in your Android app is disabled
 
