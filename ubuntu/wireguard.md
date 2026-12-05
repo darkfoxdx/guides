@@ -5,7 +5,7 @@ A. [Wireguard server on Ubuntu Desktop 20.04](#a-wireguard-server-on-ubuntu-desk
 B. [Wireguard Android App](#b-wireguard-android-app) \
 C. [Wireguard Mac App](#c-wireguard-mac-app) \
 D. [Setup the server to allow the client peer](#d-setup-the-server-to-allow-the-client-peer) \
-E. Add PresharedKey \
+E. [Add PresharedKey](#e-adding-preshared-key-psk) \
 [Other useful commands](#other-useful-commands) \
 [Sources](#sources)
 
